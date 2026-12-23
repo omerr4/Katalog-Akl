@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقال | كَتَالُوجُ الأَكْلِ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body { font-family: 'Cairo', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="text-lg font-extrabold text-teal-700">كَتَالُوجُ الأَكْلِ</a>
+      <a href="index.html#library" class="text-sm font-bold text-slate-600 hover:text-teal-700">← العودة للمواضيع</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10 space-y-8">
+    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <img id="artImg" src="" alt="" class="w-full max-h-[440px] object-contain bg-slate-100" />
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <span id="artCategory" class="bg-teal-50 text-teal-700 px-3 py-1 rounded-full"></span>
+            <span id="artType" class="bg-amber-50 text-amber-700 px-3 py-1 rounded-full"></span>
+            <span id="artReadTime" class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full"></span>
+          </div>
+          <div class="text-xs font-extrabold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
+            المشاهدات: <span id="artViews">0</span>
+          </div>
+        </div>
+
+        <h1 id="artTitle" class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-snug"></h1>
+        <p id="artSummary" class="text-base font-bold text-teal-800 bg-teal-50/70 p-4 rounded-xl"></p>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-500 ml-1">مشاركة:</span>
+          <a id="shareWa" target="_blank" rel="noopener" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-emerald-700">واتساب</a>
+          <a id="shareFb" target="_blank" rel="noopener" class="bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-blue-700">فيسبوك</a>
+          <a id="shareTg" target="_blank" rel="noopener" class="bg-sky-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-sky-600">تليجرام</a>
+          <a id="shareX" target="_blank" rel="noopener" class="bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-slate-800">X</a>
+          <button id="copyLinkBtn" type="button" class="bg-slate-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-slate-300">نسخ الرابط</button>
+          <a id="artSurveyBtn" href="#" target="_blank" rel="noopener" class="hidden bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-amber-600">شارك في الاستبيان</a>
+        </div>
+
+        <div id="artContent" class="space-y-4 text-slate-700 leading-8 text-base whitespace-pre-line"></div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="font-bold text-slate-800 mb-1">البديل العملي / الآمن</div>
+          <p id="artAlt" class="text-sm text-slate-600"></p>
+        </div>
+
+        <div id="artVideoWrap" class="hidden space-y-2">
+          <div class="font-bold text-slate-800">فيديو مرتبط بالموضوع</div>
+          <div class="aspect-video rounded-xl overflow-hidden bg-slate-900">
+            <iframe id="artVideoFrame" class="w-full h-full border-0" allowfullscreen></iframe>
+          </div>
+          <a id="artVideoLink" href="#" target="_blank" rel="noopener" class="inline-block text-xs font-bold text-rose-600 hover:underline">فتح الفيديو على يوتيوب ↗</a>
+        </div>
+
+        <div class="border-t pt-5">
+          <h2 class="text-lg font-extrabold text-slate-800 mb-3">المصادر العلمية</h2>
+          <ul id="artRefs" class="space-y-2 text-sm list-disc pr-5 text-teal-700"></ul>
+        </div>
+      </div>
+    </article>
+
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-800">التعليقات</h2>
+      <form id="commentForm" class="space-y-3">
+        <input id="commentName" type="text" required placeholder="اسمك" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        <textarea id="commentText" rows="3" required placeholder="اكتب تعليقك أو سؤالك حول المقال..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+        <button type="submit" class="bg-teal-700 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-teal-800 text-sm">نشر التعليق</button>
+      </form>
+      <div id="commentsList" class="space-y-3 pt-2"></div>
+    </section>
+  </main>
+
+  <script src="article.js"></script>
+</body>
+</html>
